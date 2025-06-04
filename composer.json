@@ -1,0 +1,22 @@
+{
+    "name": "ipz233_vvv/chatapp",
+    "type": "project",
+    "authors": [
+        {
+            "name": "Vyacheslav Vandalovich",
+            "email": "ipz233_vvv@student.ztu.edu.ua"
+        }
+    ],
+    "require": {
+      "ext-json": "*"
+    },
+    "autoload": {
+        "psr-4": {
+            "backend\\": "backend/"
+        },
+        "files": [
+            "backend/Util/database.php",
+            "backend/Util/util.php"
+        ]
+    }
+}
