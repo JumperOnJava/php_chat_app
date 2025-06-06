@@ -5,7 +5,7 @@ use backend\Controllers\CommunityController;
 use backend\Controllers\MemberController;
 use backend\Controllers\MessageController;
 use backend\Controllers\UserController;
-use backend\Views\RenderMessageView;
+use backend\Views\MessageView;
 
 require_once __DIR__ . '/../vendor/autoload.php';
 
@@ -39,6 +39,6 @@ try {
 
 
 
-$responseView = new RenderMessageView($renderMessage);
+$responseView = new MessageView($renderMessage);
 
 echo $responseView->render_default();

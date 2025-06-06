@@ -43,11 +43,12 @@ $communities = $user_controller->getCommunities();
     <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
     <script src="https://unpkg.com/htmx.org@2.0.4"></script>
     <style>
-        .btn{
-            padding: 0.2rem;
-            border: 1px solid black;
-            background-color: lightgray;
-            border-radius: 0.2rem;
+        input, textarea, select {
+            margin: 0;
+            padding: 0px 4px;
+            border: 1px solid #767676;
+            background-color: white;
+            border-radius: 4px;
         }
     </style>
 </head>

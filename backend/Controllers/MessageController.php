@@ -51,10 +51,4 @@ class MessageController
 
         return $msg;
     }
-
-
-    public static function getMessageById(int $chatId): ChatModel
-    {
-
-    }
 }
