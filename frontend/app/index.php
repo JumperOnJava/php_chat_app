@@ -2,6 +2,7 @@
 
 use backend\Controllers\CommunityController;
 use backend\Controllers\UserController;
+use backend\Views\CommunityView;
 
 require_once __DIR__ . '/../../vendor/autoload.php';
 
@@ -41,33 +42,32 @@ $communities = $user_controller->getCommunities();
     <title>Chat App</title>
     <script src="../axios.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
-    <script src="https://unpkg.com/htmx.org@2.0.4"></script>
+    <script src="htmx.js"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
+
     <style>
-        input, textarea, select {
-            margin: 0;
-            padding: 0px 4px;
-            border: 1px solid #767676;
-            background-color: white;
-            border-radius: 4px;
+
+        * {
+            font-family: "Montserrat", sans-serif;
+            font-optical-sizing: auto;
+            font-weight: <weight>;
+            font-style: normal;
         }
     </style>
 </head>
 <body class="m-0 p-0 h-screen">
 <div id="app-container" class="h-full">
     <div id="main" class="flex h-full">
-        <div id="left" class="w-[60px] flex flex-col items-center py-2.5 gap-[15px] border-r border-black">
+        <div id="left" class="flex flex-col items-center py-2.5 gap-4 border-r border-black pl-4 pr-4">
             <?php
             foreach ($communities as $community) {
-                echo "<button class='w-10 h-10 rounded-full bg-gray-500 border-none cursor-pointer' 
-                    hx-get='community?cm_id={$community->id}' 
-                    hx-target='#community_body' 
-                    hx-swap='innerHTML' 
-                    title='button{$community->id}'>
-                    {$community->display_name}
-                </button>";
+                $communityView = new CommunityView($community);
+                echo $communityView->render_select_button();
             }
             ?>
-            <button class="w-10 h-10 rounded-full bg-gray-500 border-none cursor-pointer"
+            <button class="max-16 bg-gray-100 border cursor-pointer text-left p-1 pt-0 pb-0"
                     hx-get='community_add'
                     hx-target='#community_body'
                     hx-swap='innerHTML'
@@ -85,6 +85,37 @@ $communities = $user_controller->getCommunities();
         deleteCookie('auth_token');
         window.location.href = 'index';
     }
+
+    const placeholder = "placeholder.webp";
+
+    function handleImageError(img) {
+        if (!img.dataset.fallback) {
+            img.dataset.fallback = "true";
+            img.src = placeholder;
+        }
+    }
+
+    function processImage(img) {
+        if (!img.src || img.src.trim() === "" || img.src === window.location.href) {
+            handleImageError(img);
+        } else {
+            img.addEventListener("error", () => handleImageError(img));
+        }
+    }
+
+    function scanAndProcessImages(root = document) {
+        const images = root.querySelectorAll("img");
+        images.forEach(processImage);
+    }
+
+    document.addEventListener("DOMContentLoaded", () => {
+        scanAndProcessImages();
+    });
+
+    document.body.addEventListener("htmx:afterSwap", (event) => {
+        scanAndProcessImages(event.target);
+    });
+
 </script>
 </body>
 </html>

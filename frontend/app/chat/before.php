@@ -6,7 +6,7 @@ require_once __DIR__ . '/../../../vendor/autoload.php';
 
 $ch_id = $_GET['ch_id'] ?? null;
 $before = $_GET['before'] ?? null;
-$amount = $_GET['amount'] ?? 10;
+$amount = $_GET['amount'] ?? 1;
 
 if (!$ch_id) {
     http_response_code(400);

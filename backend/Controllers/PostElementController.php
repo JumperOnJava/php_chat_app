@@ -56,39 +56,16 @@ class PostElementController
         return PostElementModel::fromQuery($fetched);
     }
 
-    public static function swap($init_id, $other_id)
+    public static function setPositions($targetElementId, $newPosition, $post_id)
     {
         $pdo = pdo();
-        $pdo->beginTransaction();
-
-        $stmt = $pdo->prepare("SELECT id, element_pos FROM post_element WHERE id IN (?, ?)");
-        $stmt->execute([$init_id, $other_id]);
-
-        $positions = [];
-        while ($row = $stmt->fetch()) {
-            $positions[$row['id']] = $row['element_pos'];
-        }
-
-        if (!isset($positions[$init_id]) || !isset($positions[$other_id])) {
-            $pdo->rollBack();
-            throw new Exception("One or both IDs not found in database.");
-        }
-
-        $stmt = $pdo->prepare("
-        UPDATE post_element 
-        SET element_pos = CASE 
-            WHEN id = ? THEN ? 
-            WHEN id = ? THEN ? 
-        END 
-        WHERE id IN (?, ?)
-    ");
-        $stmt->execute([
-            $init_id, $positions[$other_id],
-            $other_id, $positions[$init_id],
-            $init_id, $other_id
+        $query = $pdo->prepare("UPDATE post_element SET element_pos = :position WHERE id = :id && post_id = :post_id");
+        $query->execute([
+            'position' => $newPosition,
+            'id' => $targetElementId,
+            'post_id' => $post_id,
         ]);
 
-        $pdo->commit();
     }
 
 

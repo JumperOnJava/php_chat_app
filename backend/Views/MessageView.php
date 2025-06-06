@@ -24,13 +24,13 @@ class MessageView {
     }
 
     public function render_default(): string { return "
-<div class='bg-neutral-100 border-radius-4 p-2 mt-1 mb-1'>
+<div class='bg-black/50 border-radius-4 p-2 mt-1 mb-1 rounded-md flex flex-0 flex-col'>
     <div class='flex flex-row gap-4'>
-        <div class='text-sm text-neutral-600'>{$this->message->author_user->display_name}</div>
-        <div class='text-sm text-neutral-300'>{$this->message->date}</div>
-        <div class='text-sm text-neutral-300'>{$this->message->id}</div>
+        <div class='text-sm text-neutral-300'>{$this->message->author_user->display_name}</div>
+        <div class='text-sm text-neutral-400'>{$this->message->date}</div>
+        <div class='text-sm text-neutral-400'>{$this->message->id}</div>
     </div>
-    <div>{$this->message->message}</div>
+    <div class='text-sm text-neutral-50 flex-0'>{$this->message->message}</div>
 </div>"
         ;}
 }

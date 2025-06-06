@@ -27,11 +27,13 @@ try {
 
 ?>
 
-<div class='flex-1 min-w-4xl w-full  flex-col items-stretch' id='post_body'>
+<div class='flex-1 min-w-4xl w-full flex-col items-stretch' id='post_body'>
     <?php
     if($type == 'community' || str_contains($member->role, 'admin')){
         echo "
-        <div hx-post='../../api/create_post' hx-vals='{\"cm_id\":\"$cm_id\",\"type\":\"$type\"}' hx-swap='innerHTML' hx-target='#post_body' class='max-w-4xl m-auto  p-4'><div class='border bg-neutral-200 p-4 text-center text-middle hover:bg-neutral-300'>New post</div></div>
+        <div hx-post='../../api/create_post' hx-vals='{\"cm_id\":\"$cm_id\",\"type\":\"$type\"}' hx-swap='innerHTML' hx-target='#post_body' class='max-w-4xl m-auto p-4'>
+            <div class='bg-black/60 text-white p-4 text-center text-middle hover:bg-black/40 rounded-2xl'>New post</div>
+        </div>
         ";
     }
     ?>

@@ -1,0 +1,23 @@
+TODO
+
+ - User self page
+ change displayname
+ change password
+
+ - Users page:
+ kick,
+ ban,
+ OOS role
+
+ - Server page:
+ background,
+ display name
+ description
+ Leave
+
+ - Server edit:
+ bg
+ display name
+ description
+ string id
+ delete

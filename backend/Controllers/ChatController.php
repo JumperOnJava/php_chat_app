@@ -34,7 +34,8 @@ class ChatController
         $chat->community_id = $community->id;
         $chat->display_name = $display_name;
 
-        pdo()->prepare("
+        $pdo = pdo();
+        $pdo->prepare("
                 INSERT INTO chat (display_name, community_id, type) VALUES (:display_name, :community_id, :type)
             ")->execute([
             'display_name' => $display_name,
@@ -42,7 +43,7 @@ class ChatController
             'type' => $type
         ]);
 
-        $lastId = pdo()->lastInsertId();
+        $lastId = $pdo->lastInsertId();
         $chat->id = $lastId;
 
         return $chat;
@@ -102,7 +103,7 @@ class ChatController
         return $this->buildMessageModels($messages_q->fetchAll());
     }
 
-    public function getMessagesSince($since_time): array
+    public function getMessagesSince($since_time, $viewer_id): array
     {
         $messages_q = pdo()->prepare("
     SELECT 
@@ -120,13 +121,14 @@ class ChatController
     FROM message m
     LEFT JOIN users u ON m.author_user_id = u.id
     LEFT JOIN member mem ON m.author_member_id = mem.id
-    WHERE m.chat_id = :chat_id AND m.date > :since_time
+    WHERE m.chat_id = :chat_id AND m.date > :since_time AND m.author_user_id != :viewer_id
     ORDER BY m.date DESC 
 ");
 
         $messages_q->execute([
             'chat_id' => $this->model->id,
-            'since_time' => $since_time
+            'since_time' => $since_time,
+            'viewer_id' => $viewer_id,
         ]);
 
         return $this->buildMessageModels($messages_q->fetchAll());
@@ -200,6 +202,23 @@ class ChatController
         }
 
         return $result;
+    }
+
+    public function updateName($display_name)
+    {
+        $pdo = pdo();
+        $pdo->prepare("UPDATE chat SET display_name = :display_name WHERE id = :id")->execute([
+            'display_name' => $display_name,
+            'id' => $this->model->id,
+        ]);
+        $this->model->display_name = $display_name;
+        return $this->model;
+
+    }
+
+    public function delete()
+    {
+        pdo()->prepare("DELETE FROM chat WHERE id = :id")->execute(["id" => $this->model->id]);
     }
 
 }

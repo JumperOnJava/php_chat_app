@@ -110,7 +110,7 @@ class CommunityController
             ]);
         }
         if($type == "community") {
-            $query = pdo()->prepare("SELECT * FROM post WHERE type = 'community' AND community_id = :community_id AND visible = 1 OR author_user_id = :author ORDER BY date DESC");
+            $query = pdo()->prepare("SELECT * FROM post WHERE type = 'community' AND community_id = :community_id AND (visible = 1 OR author_user_id = :author) ORDER BY date DESC");
             $query->execute([
                 'community_id' => $this->model->id,
                 'author' => $userReader->id
