@@ -14,9 +14,6 @@ if($_SERVER["REQUEST_METHOD"] != "POST") {
 $body = json_decode(file_get_contents('php://input'));
 try {
     $user = UserController::getUserByToken($_COOKIE["auth_token"]);
-    echo json_encode([
-        'token' => $user->token,
-    ]);
     CommunityController::createCommunity($user,$body->string_id,$body->display_name);
 } catch (Exception $e) {
     http_response_code(400);

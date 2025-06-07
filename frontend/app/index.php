@@ -11,7 +11,7 @@ $authToken = $_COOKIE['auth_token'] ?? null;
 function fail_logout()
 {
     setcookie("auth_token", "", time() - 10000);
-    header("Location: index");
+    header("Location: ../index");
     exit;
 }
 
@@ -60,27 +60,35 @@ $communities = $user_controller->getCommunities();
 <body class="m-0 p-0 h-screen">
 <div id="app-container" class="h-full">
     <div id="main" class="flex h-full">
-        <div id="left" class="flex flex-col items-center py-2.5 gap-4 border-r border-black pl-4 pr-4">
+        <div id="left" class="flex flex-col items-center py-2.5 gap-4 border-r border-black pl-4 pr-4 bg-gray-950 max-w-[400px]">
+            <div class="max-16 border cursor-pointer pt-2 pb-2 pr-4 pl-4 rounded-md bg-orange-700 w-full text-center wrap-break-word"
+                 hx-get='user_page'
+                 hx-target='#community_body'
+                 hx-swap='innerHTML'
+                 title='User'>
+                You
+            </div>
             <?php
             foreach ($communities as $community) {
                 $communityView = new CommunityView($community);
                 echo $communityView->render_select_button();
             }
             ?>
-            <button class="max-16 bg-gray-100 border cursor-pointer text-left p-1 pt-0 pb-0"
+            <div class="max-16 border cursor-pointer  pt-2 pb-2 pr-4 pl-4 rounded-md bg-orange-400 w-full text-center wrap-break-word"
                     hx-get='community_add'
                     hx-target='#community_body'
                     hx-swap='innerHTML'
                     title='Join Community'>
-                +
-            </button>
+                Add Community
+            </div>
         </div>
-        <div id="community_body" class="flex h-full w-full"></div>
+        <div id="community_body" class="flex h-full w-full bg-gray-900"></div>
     </div>
 </div>
 
 <script src="../js/common.js"></script>
 <script>
+
     function logout() {
         deleteCookie('auth_token');
         window.location.href = 'index';

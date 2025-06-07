@@ -26,7 +26,7 @@ $member = MemberController::getMemberByCommunityAndUser($community, $user);
 
 $element_view = new PostElementView($post_element);
 $userIsAuthor = $member->id === $post->author_member_id;
-$userIsCommunityAdmin = str_contains($member->role, "admin");
+$userIsCommunityAdmin = $member->isAdmin();
 $postIsOfficial = $post->type == 'official';
 
 $canEdit = $userIsAuthor || ($postIsOfficial && $userIsCommunityAdmin);

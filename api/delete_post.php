@@ -18,7 +18,7 @@ $member = MemberController::getMemberById($post->author_member_id);
 
 
 $controller = new PostController($post);
-if ($post->author_user_id == $user->id || str_contains($member->role, "admin")) {
+if ($post->author_user_id == $user->id || $member->isAdmin()) {
     $controller->delete();
 }
 else{

@@ -7,7 +7,7 @@ TODO
  - Users page:
  kick,
  ban,
- OOS role
+ OOC role
 
  - Server page:
  background,

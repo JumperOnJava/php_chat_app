@@ -143,7 +143,7 @@ class UserController
             SELECT c.*
             FROM community c
             INNER JOIN member m ON c.id = m.community_id
-            WHERE m.user_id = :user_id
+            WHERE m.user_id = :user_id AND m.role NOT LIKE '%ooc%'
         ");
         $communities_q->execute([
             'user_id' => $this->user->id
@@ -159,6 +159,51 @@ class UserController
             $communities[] = $community;
         }
         return $communities;
+    }
+
+    public function update($username, $display_name, $email)
+    {
+        $pdo = pdo();
+
+        $query_check_username = pdo()->prepare("SELECT * FROM users WHERE username = :username AND id != :id");
+        $query_check_username->execute([
+            'username' => $username,
+            'id' => $this->user->id
+        ]);
+
+        if($query_check_username->rowCount() > 0) {
+            throw new Exception("Username is taken");
+        }
+
+        $query_user = $pdo->prepare("UPDATE users SET display_name = :display_name, email = :email, username = :username WHERE id = :id");
+
+        $query_user->execute([
+            'display_name' => $display_name,
+            'email' => $email,
+            'username' => $username,
+            'id' => $this->user->id
+        ]);
+    }
+
+    public function setPassword($oldPassword, $newPassword)
+    {
+        $pdo = pdo();
+        $query_user = $pdo->prepare("SELECT * FROM users WHERE id = :id");
+        $query_user->execute([
+            'id' => $this->user->id
+        ]);
+
+        $user_f = $query_user->fetch();
+
+        if (password_verify($oldPassword, $user_f['password_hash'])) {
+            pdo()->prepare("UPDATE users SET password_hash = :password_hash WHERE id = :id")->execute([
+                'id' => $this->user->id,
+                'password_hash' => password_hash($newPassword, PASSWORD_DEFAULT)
+            ]);
+        }
+        else{
+            throw new Exception("Wrong  old password");
+        }
     }
 
 }

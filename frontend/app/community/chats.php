@@ -22,5 +22,5 @@ try {
 }
 
 $view = new CommunityView($community);
-$isAdminView = str_contains($member->role, "admin");
+$isAdminView = $member->isAdmin();
 echo $view->render_chat_page($isAdminView, $edit);

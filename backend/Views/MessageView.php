@@ -30,7 +30,7 @@ class MessageView {
         <div class='text-sm text-neutral-400'>{$this->message->date}</div>
         <div class='text-sm text-neutral-400'>{$this->message->id}</div>
     </div>
-    <div class='text-sm text-neutral-50 flex-0'>{$this->message->message}</div>
+    <div class='text-sm text-neutral-50 flex-0 text-wrap wrap-anywhere'>{$this->message->message}</div>
 </div>"
         ;}
 }

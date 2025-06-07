@@ -16,7 +16,7 @@ $post = PostController::getPostById($postId);
 $member = MemberController::getMemberById($post->author_member_id);
 
 $controller = new PostController($post);
-if($post->author_user_id == $user->id || ($post->type = 'official' && str_contains($member->role, "admin") ) ) {
+if($post->author_user_id == $user->id || ($post->type = 'official' && $member->isAdmin() ) ) {
     $updatedPost = $controller->publish();
 }
 

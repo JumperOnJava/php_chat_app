@@ -20,7 +20,7 @@ $user = UserController::getUserByToken($token);
 $community = CommunityController::getCommunityByAnyId($cm_id);
 $member = MemberController::getMemberByCommunityAndUser($community, $user);
 
-if($type=='official' && !str_contains($member->role,"admin"))
+if($type=='official' && !$member->isAdmin())
 {
     http_response_code(403);
     echo 403;

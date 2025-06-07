@@ -23,7 +23,7 @@ $post = PostController::getPostById($post_id);
 $community = CommunityController::getCommunityByAnyId($post->community_id);
 $user = UserController::getUserByToken($token);
 $member = MemberController::getMemberByCommunityAndUser($community, $user);
-if($post->type=='official' && !str_contains($member->role, "admin")){
+if($post->type=='official' && !$member->isAdmin()){
     http_response_code(403);
     echo '<div class="text-red-600">Permission Denied</div>';
     exit;

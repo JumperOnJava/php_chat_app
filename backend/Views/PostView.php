@@ -90,7 +90,7 @@ class PostView
           type='text' 
           name='preview_image' 
           value='{$this->post->preview_image}' 
-          class='w-32 text-xs mb-1' 
+          class='w-32 text-xs mb-1 text-white border border-white pl-1 pr-1 rounded' 
           placeholder='Image URL'
         >
         
@@ -98,7 +98,7 @@ class PostView
           type='file' 
           name='preview_image_file' 
           accept='image/*' 
-          class='w-32 text-xs'
+          class='w-32 text-xs text-white border border-white pl-1 pr-1 rounded'
         >
     </div>
 
@@ -107,13 +107,13 @@ class PostView
           type='text' 
           name='preview_name' 
           value='{$this->post->preview_name}' 
-          class='text-lg font-medium text-black bg-transparent focus:outline-none' 
+          class='text-lg font-medium text-white border border-white pl-1 pr-1 rounded bg-transparent focus:outline-none' 
           placeholder='Title'
         >
 
         <textarea 
           name='preview_description' 
-          class='text-black bg-transparent resize-none focus:outline-none' 
+          class='text-black bg-transparent resize-none focus:outline-none text-white border border-white pl-1 pr-1 rounded' 
           placeholder='Description'
         >{$this->post->preview_description}</textarea>
 
@@ -188,9 +188,9 @@ class PostView
             $content .= "<div class='self-stretch text-center hover:color-neutral-500 border rounded-md p-2 m-4' hx-target='this' hx-swap='outerHTML' hx-post='../../api/publish_post' hx-vals='{\"post_id\":\"{$this->post->id}\"}'>Publish</div>";
         } else {
             $chat = ChatController::getChatById($this->post->comments_chat_id);
-            $chatView = (new ChatView($chat))->render_default("down");
+            $chatView = (new ChatView($chat))->render_default();
             $content .= "
-            <div class='p-4'>
+            <div class='pt-4 pl-4 pr-4 flex flex-col gap-4 items-center'>
                 <h1 class='font-medium text-xl'>Comments: </h1>
                 $chatView
             </div>

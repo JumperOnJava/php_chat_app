@@ -1,21 +1,28 @@
-<div class="flex flex-col w-full" id="add_page">
-    <div>
-        <button class="btn" onclick="showJoinForm()">Join Community</button class="btn">
-        <button class="btn" onclick="showCreateForm()">Create Community</button class="btn">
-    </div>
-    <br>
+<div class="flex flex-row w-full gap-4 text-white font-medium bg-gray-900" id="add_page">
+    <div class="overflow-hidden flex rounded-2xl m-auto flex-col bg-gray-950">
+        <div class="flex-1 flex flex-row m-auto items-center w-lg">
+            <button class="flex-1 p-2 bg-orange-500 " onclick="showJoinForm()">Join Community</button class="btn">
+            <div class="border-l flex-0"></div>
+            <button class="flex-1 p-2 bg-orange-500 " onclick="showCreateForm()">Create Community
+        </div>
 
-    <div id="form-container"></div>
-    <div id="error-message"></div>
+        <div id="form-container" class="flex flex-row w-full"></div>
+    </div>
 </div>
 
 <script>
     function showJoinForm() {
         document.getElementById('form-container').innerHTML = `
-            <form id="joinForm">
-                <label for="join_string_id">Community String ID:</label>
-                <input class="border-black border-px border" type="text" id="join_string_id" name="string_id" required>
-                <button class="btn" type="submit">Join</button class="btn">
+            <form id="joinForm" class="flex flex-col gap-4 p-4 w-full">
+<div class="flex w-full text-xl font-medium text-center">
+Join Community
+</div>
+<div class="flex items-center justify-between w-full">
+                <label class="flex-1"  for="join_string_id">Community String ID:</label>
+                <input class="flex-1 border border-white rounded" type="text" id="join_string_id" name="string_id" required>
+</div>
+                <button class="bg-orange-500 p-2 rounded-xl" type="submit">Join</button class="btn">
+        <div id="error-message"  class="flex flex-row w-full max-w-2xl"></div>
             </form>
         `;
         document.getElementById('error-message').innerHTML = '';
@@ -24,12 +31,20 @@
 
     function showCreateForm() {
         document.getElementById('form-container').innerHTML = `
-            <form id="createForm">
-                <label for="create_display_name">Display Name:</label>
-                <input class="border-black border-px border" pe="text" id="create_display_name" name="display_name" required><br><br>
-                <label for="create_string_id">Community String ID:</label>
-                <input class="border-black border-px border" type="text" id="create_string_id" name="string_id" required>
-                <button class="btn" type="submit">Create</button class="btn">
+            <form id="createForm" class="flex flex-col gap-4 p-4 w-full">
+<div class="flex w-full text-xl font-medium text-center">
+Create community
+</div>
+<div class="flex items-center justify-between w-full">
+                <label class="flex-1" for="create_display_name">Display Name:</label>
+                <input class="flex-1 border border-white rounded" type="text" id="create_display_name" name="display_name" required><br><br>
+</div>
+<div class="flex items-center justify-between w-full">
+                <label class="flex-1" for="create_string_id">Community String ID:</label>
+                <input class="flex-1 border border-white rounded" type="text" id="create_string_id" name="string_id" required>
+</div>
+                <button class="bg-orange-500 p-2 rounded-xl" type="submit">Create</button class="btn">
+        <div id="error-message"  class="flex flex-row w-full max-w-2xl "></div>
             </form>
         `;
         document.getElementById('error-message').innerHTML = '';

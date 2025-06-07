@@ -25,7 +25,7 @@ $user = UserController::getUserByToken($token);
 $member = MemberController::getMemberByCommunityAndUser($community, $user);
 $chatController = new ChatController($chat);
 
-if(!str_contains($member->role,"admin"))
+if(!$member->isAdmin())
 {
     http_response_code(403);
     echo 403;
