@@ -70,7 +70,7 @@ class PostElementView
     {
         $content = "";
 
-        $content .= "<div id='element{$this->element->id}'><div class='bg-black/70 p-2 rounded-[1.5rem]'><div class='p-3 border rounded-[1.25rem]'>";
+        $content .= "<div id='element{$this->element->id}'><div class='bg-black/80 p-2 rounded-[1.5rem]'><div class='p-3 border rounded-[1.25rem] '>";
 
         $content .= $this->render_edit_type_dropdown($type);
 
@@ -96,14 +96,14 @@ class PostElementView
 
         return "<div class='edit-type-selector'>
                     <label for='edit-type'>Edit as:</label>
-                    <select class='text-black'  id='edit-type' hx-get='community/news/element?dest=1&&el_id={$this->element->id}' 
+                    <select class='text-white'  id='edit-type' hx-get='community/news/element?dest=1&&el_id={$this->element->id}' 
                             hx-include='this' 
                             hx-target='#element{$this->element->id}' 
                             hx-swap='outerHTML'
                             name='force_edit'>
-                        <option value='text'" . ($type === 'text' ? ' selected' : '') . ">Text</option>
-                        <option value='header'" . ($type === 'header' ? ' selected' : '') . ">Header</option>
-                        <option value='image'" . ($type === 'image' ? ' selected' : '') . ">Image</option>
+                        <option class='text-black' value='text'" . ($type === 'text' ? ' selected' : '') . ">Text</option>
+                        <option class='text-black' value='header'" . ($type === 'header' ? ' selected' : '') . ">Header</option>
+                        <option class='text-black' value='image'" . ($type === 'image' ? ' selected' : '') . ">Image</option>
                     </select>
                 </div>
                 <br>";
@@ -114,8 +114,8 @@ class PostElementView
         $currentContent = htmlspecialchars($this->element->content, ENT_QUOTES);
 
         $inputField = $elementType === "text"
-            ? "<textarea class='text-black' name='content' rows='4' cols='50' required>$currentContent</textarea>"
-            : "<input class='text-black' class='text-black' type='text' name='content' value='$currentContent' required>";
+            ? "<textarea class='text-white border border-white pl-2 pr-2 rounded' name='content' rows='4' cols='50' required>$currentContent</textarea>"
+            : "<input    class='text-white border border-white pl-2 pr-2 rounded' type='text' name='content' value='$currentContent' required>";
 
         return
             "<form class='flex gap-2 flex-col' hx-post='../../api/update_element' hx-swap='outerHTML' hx-target='#element{$this->element->id}'>
@@ -144,9 +144,9 @@ class PostElementView
                     <form hx-post='../../api/update_element' hx-swap='outerHTML' hx-target='#element{$this->element->id}'>
                         <input type='hidden' name='el_id' value='{$this->element->id}'>
                         <input type='hidden' name='type' value='image'>
-                        <input class='text-black color-black' type='url' name='content' value='$currentContent' placeholder='Enter new image URL' required>
+                        <input class='text-white  border border-white pl-2 pr-2 rounded' type='url' name='content' value='$currentContent' placeholder='Enter new image URL' required>
                         <div class='button-group'>
-                            <button class='' hx-post='../../api/update_element' hx-trigger='click' hx-swap='innerHTML' hx-target='#element{$this->element->id}'>Update URL</button>
+                            <button class='bg-blue-500 pl-2 pr-2 rounded mt-2' hx-post='../../api/update_element' hx-trigger='click' hx-swap='innerHTML' hx-target='#element{$this->element->id}'>Update URL</button>
                         </div>
                     </form>
                     
@@ -156,9 +156,9 @@ class PostElementView
                     <form hx-post='../../api/update_element' hx-swap='outerHTML' hx-target='#element{$this->element->id}' hx-encoding='multipart/form-data'>
                         <input type='hidden' name='el_id' value='{$this->element->id}'>
                         <input type='hidden' name='type' value='image'>
-                            <input  class='text-black' class='flex items-center justify-center p-4 mt-4 mb-4 border-2 border-dashed rounded-xl cursor-pointer hover:border-blue-500 transition-colors' type='file' name='image' accept='image/*' required>
+                        <input  class='text-black bg-white rounded pl-2 pr-2 w-60' class='flex items-center justify-center p-4 mt-4 mb-4 border-2 border-dashed rounded-xl cursor-pointer hover:border-blue-500 transition-colors' type='file' name='image' accept='image/*' required>
                         <div class='button-group'>
-                            <button type='submit' class='btn'>Upload Image</button>
+                            <button class='bg-blue-500 pl-2 pr-2 rounded mt-2' type='submit' class='btn'>Upload Image</button>
                         </div>
                         
                     </form>

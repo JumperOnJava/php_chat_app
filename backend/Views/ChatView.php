@@ -25,12 +25,9 @@ class ChatView
         $before = $this->render_before($now, 20);
         $since = $this->render_since($now, 0);
 
-            $forward = 'flex-col';
-            $backward = 'flex-col';
-
         $content = "
-<div class='flex $forward h-full w-2xl margin-auto self-center'>
-    <div class='flex flex-0 bg-black/60 p-2 rounded-xl mt-2' id='message_input'>
+<div class='flex flex-col h-full w-2xl margin-auto self-center'>
+    <div class='flex flex-0 bg-black/70 p-2 rounded-xl mt-2' id='message_input'>
         <form
                 hx-post='../../api/sendmessage'
                 hx-on::after-request='this.reset()'
@@ -51,7 +48,7 @@ class ChatView
             <input type='hidden' name='ch_id' value='{$this->model->id}'>
         </form>
     </div>
-    <div class='flex $backward overflow-y-auto p-2' id='messages' >
+    <div class='flex flex-col overflow-y-auto p-2' id='messages' >
         $since
         $before
     </div>
@@ -102,13 +99,12 @@ class ChatView
     {
         $chat_controller = new ChatController($this->model);
 
-        // If no since_time provided, get the latest message time from the current view
         if ($since_time === null) {
             $latest_message = $chat_controller->getLatestMessage();
             if ($latest_message) {
                 $since_time = $latest_message->date;
             } else {
-                return ""; // No messages exist yet
+                return "";
             }
         }
 

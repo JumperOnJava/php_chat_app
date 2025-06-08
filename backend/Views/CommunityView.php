@@ -48,7 +48,7 @@ class CommunityView
 
         $content = "
         <div class='flex flex-1 h-full flex-col overflow-auto' id='chat_list'>
-            <div class='flex flex-row bg-black/60 p-2 gap-2 flex-wrap' id='chat_list_list'>
+            <div class='flex flex-row bg-black/70 p-2 gap-2 flex-wrap' id='chat_list_list'>
                 $content                
             </div>
             <div class='h-px bg-black'></div>
@@ -87,14 +87,14 @@ class CommunityView
 
         $content = "
 <div class='flex flex-col w-full object-contain h-screen'  style='
-background-image: url(\"{$this->model->background}\");
-  background-size: cover;      /* covers the div, crops if needed */
-  background-position: center; /* centers the image */
+  background-image: url(\"{$this->model->background}\");
+  background-size: cover;
+  background-position: center;
   background-repeat: no-repeat;
 
 
 '>
-    <div class='flex flex-row bg-black/80 text-white p-4 gap-4 '>
+    <div class='flex flex-row bg-black/90 text-white p-4 gap-4 '>
         <button hx-get='community/index?cm_id={$this->model->id} ' hx-target='#community_body' hx-swap='innerHTML' class='font-medium'>{$this->model->display_name}</button>
         <div class='h-full border-l border-orange-500'></div>
         <button hx-get='community/news?type=official&cm_id={$this->model->id} ' hx-target='#community_page' hx-swap='innerHTML'>News</button>
@@ -113,6 +113,7 @@ background-image: url(\"{$this->model->background}\");
 
     public function render_hello_page($dest): string
     {
+        $description = str_replace("\n", "<br>", $this->model->description);
         $edit_button = "";
         if ($dest) {
             $edit_button = "
@@ -123,9 +124,9 @@ background-image: url(\"{$this->model->background}\");
         <div class='flex-1 flex h-full w-full pl-20 pr-20 max-w-6xl m-auto'>
             <div class='flex flex-1 flex-col m-auto'>
             $edit_button
-                <div class='flex flex-1 w-full flex-col bg-black/60 rounded-2xl p-8 min-h-80 text-white m-auto self-center'>
+                <div class='flex flex-1 w-full flex-col bg-black/70 rounded-2xl p-8 min-h-80 text-white m-auto self-center'>
                     <div class='text-4xl font-bold'>{$this->model->display_name}</div>
-                    <div class='text-xl' >{$this->model->description}</div>
+                    <div class='text-xl' >{$description}</div>
                 </div>
             </div>
         </div>";
@@ -134,7 +135,7 @@ background-image: url(\"{$this->model->background}\");
     public function render_community_edit_page(): string
     {
         return "
-<div class='flex flex-1 flex-col bg-black/60 rounded-2xl p-4 min-h-80 max-w-3xl mt-16 m-auto text-white m-auto self-center m-16'>
+<div class='flex flex-1 flex-col bg-black/70 rounded-2xl p-4 min-h-80 max-w-3xl mt-16 m-auto text-white m-auto self-center m-16'>
     <form 
       class='flex flex-1 flex-row mt-1 mb-1 p-2 gap-2 items-start text-left p-4'
       hx-post='../../api/update_community'
@@ -322,7 +323,7 @@ background-image: url(\"{$this->model->background}\");
         $button_elements = implode("\n", $buttons);
 
         return "
-            <div class='p-2 bg-black/60 pl-4 pr-4 rounded-xl flex flex-row m-4 gap-4 text-white' hx-target='this'>
+            <div class='p-2 bg-black/70 pl-4 pr-4 rounded-xl flex flex-row m-4 gap-4 text-white' hx-target='this'>
                 <div class='flex-0 flex flex-col'>
                     <div class='text-nowrap'>
                         {$memberUser->userModel->display_name}

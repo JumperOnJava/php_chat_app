@@ -72,8 +72,6 @@ class ChatController
     {
         $amount = intval($amount);
 
-
-
         $messages_q = pdo()->prepare("
     SELECT 
         m.*,
@@ -124,7 +122,6 @@ class ChatController
     WHERE m.chat_id = :chat_id AND m.date > :since_time AND m.author_user_id != :viewer_id
     ORDER BY m.date DESC 
 ");
-
         $messages_q->execute([
             'chat_id' => $this->model->id,
             'since_time' => $since_time,

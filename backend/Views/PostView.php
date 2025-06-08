@@ -27,7 +27,7 @@ class PostView
     private function wrap($content)
     {
         return "
-        <div class='max-w-4xl m-auto bg-black/60 rounded-2xl text-white mt-4 mb-4'>
+        <div class='max-w-4xl m-auto bg-black/70 rounded-2xl text-white mt-4 mb-4 pb-1'>
         $content
         </div wrapdiv>
         ";
@@ -197,7 +197,7 @@ class PostView
             ";
         }
 
-        $content .= " <hr>
+        $content .= " 
 <script>
 async function posts_move(pos, elementId) {
     console.log('pos:', pos, ', elementid', elementId);

@@ -29,7 +29,6 @@ if (isset($_COOKIE['auth_token'])) {
 <div class="flex flex-col w-full max-w-md gap-6">
     <div class="text-center">
         <h1 class="text-3xl font-bold text-white mb-2">Welcome to Chat App</h1>
-        <p class="text-gray-300">Connect with your community</p>
     </div>
 
     <div class="overflow-hidden flex rounded-2xl flex-col bg-gray-950 p-6">
@@ -68,10 +67,6 @@ if (isset($_COOKIE['auth_token'])) {
                 </div>
             <?php endif; ?>
         </div>
-    </div>
-
-    <div class="text-center text-gray-500 text-sm">
-        <p>Join communities, share conversations</p>
     </div>
 </div>
 

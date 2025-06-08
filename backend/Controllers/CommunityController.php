@@ -219,7 +219,7 @@ class CommunityController
         FROM member
         JOIN users ON users.id = member.user_id
         WHERE member.community_id = :community_id
-          AND member.role NOT LIKE '%ooc%'
+          AND (member.role NOT LIKE '%ooc%' OR member.role LIKE '%banned%')
     ";
 
         $query = pdo()->prepare($sql);

@@ -1,4 +1,4 @@
-<?php
+ <?php
 
 use backend\Controllers\ChatController;
 use backend\Controllers\CommunityController;

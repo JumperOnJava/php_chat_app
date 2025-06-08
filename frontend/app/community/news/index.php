@@ -32,7 +32,7 @@ try {
     if($type == 'community' || str_contains($member->role, 'admin')){
         echo "
         <div hx-post='../../api/create_post' hx-vals='{\"cm_id\":\"$cm_id\",\"type\":\"$type\"}' hx-swap='innerHTML' hx-target='#post_body' class='max-w-4xl m-auto p-4'>
-            <div class='bg-black/60 text-white p-4 text-center text-middle hover:bg-black/40 rounded-2xl'>New post</div>
+            <div class='bg-black/70 text-white p-4 text-center text-middle hover:bg-black/40 rounded-2xl'>New post</div>
         </div>
         ";
     }
