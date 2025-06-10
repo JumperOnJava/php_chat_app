@@ -25,8 +25,14 @@ class ChatView
         $before = $this->render_before($now, 20);
         $since = $this->render_since($now, 0);
 
+        $flexCol = 'flex-col';
+
+        if($this->model->type == 'public'){
+            $flexCol = 'flex-col-reverse';
+        }
+
         $content = "
-<div class='flex flex-col h-full w-2xl margin-auto self-center'>
+<div class='flex $flexCol h-full w-2xl margin-auto self-center'>
     <div class='flex flex-0 bg-black/70 p-2 rounded-xl mt-2' id='message_input'>
         <form
                 hx-post='../../api/sendmessage'
@@ -48,7 +54,7 @@ class ChatView
             <input type='hidden' name='ch_id' value='{$this->model->id}'>
         </form>
     </div>
-    <div class='flex flex-col overflow-y-auto p-2' id='messages' >
+    <div class='flex $flexCol overflow-y-auto p-2' id='messages' >
         $since
         $before
     </div>
