@@ -19,5 +19,5 @@ try {
     $userController->update($username, $display_name, $email);
 } catch (Exception $e) {
     http_response_code(409);
-    throw new Exception($e->getMessage());
+    echo $e->getMessage();
 }
